@@ -1421,7 +1421,7 @@
    * · 개인판매자 기간: 신용·체크카드 · 네이버페이 2종. 사업자 전환 후 businessSellerEnabled = true → 4종 복원.
    * · livePaymentEnabled: 실결제 스위치. false(기본)면 서버를 부르지 않고 체험 안내만 띄운다.
    * ============================================================ */
-  const livePaymentEnabled = false;     // ← Cloudflare 시크릿·KV·Functions 배포를 확인한 뒤 true
+  const livePaymentEnabled = true;      // ← 2027-01-01 실결제 오픈 (오너 명시 승인 · 개인판매자 카드·네이버페이)
   const businessSellerEnabled = false; // ← 2027-01-04 개인사업자 전환 후 true (카카오페이·토스페이 복원)
 
   const PAY_METHODS_PERSONAL = [
