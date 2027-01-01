@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110F">
+  <title>실루연 — 당신의 실 끝에는 누가 서 있을까요</title>
+  <meta name="description" content="아직 만나지 않은 얼굴. 실 한 가닥을 따라가면 사주가 읽어 낸 인연의 결이 병풍 위에 나타납니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar" id="topbar" hidden>
+    <div class="topbar-left">
+      <span class="brand-mark" aria-hidden="true">縷</span>
+      <span class="brand">실루연</span>
+      <span class="brand-shrine">달실당</span>
+    </div>
+    <button type="button" class="guide-chip" id="guideSwitch" aria-label="안내자 바꾸기">
+      <span id="guideChipName">서하</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- 0. 문 (door) -->
+    <section class="view view-door" id="view-door">
+      <div class="door-hero" role="img" aria-label="밤의 한옥 신당 문, 창호지 뒤로 촛불이 비친다"></div>
+      <div class="door-vignette" aria-hidden="true"></div>
+      <div class="door-inner">
+        <p class="door-shrine" aria-hidden="true">達實堂</p>
+        <h1 class="door-title">실루연</h1>
+        <p class="door-tag">당신의 실 끝에는 누가 서 있을까요.</p>
+        <p class="door-quote">아직 만나지 않은 얼굴.</p>
+        <button type="button" class="seal-btn seal-big" id="doorOpenBtn">문을 열다</button>
+        <div class="door-resume" id="doorResume" hidden>
+          <button type="button" class="seal-btn seal-big resume-btn" id="doorResumeBtn">내 사주 이어보기 · 봉인 풀기</button>
+          <p class="resume-sub" id="doorResumeSub"></p>
+          <button type="button" class="resume-new" id="doorNewBtn">다른 사람 사주로 새로 보기</button>
+        </div>
+        <p class="door-note">방울이 가볍게 울린다.</p>
+      </div>
+    </section>
+
+    <!-- 1. 신당 입장 (6초 시네마틱) -->
+    <section class="view view-intro" id="view-intro" hidden>
+      <div class="intro" id="intro">
+        <button type="button" class="skip-btn" id="skipBtn">건너뛰기</button>
+
+        <div class="stage stage-doors" id="stageDoors" hidden>
+          <div class="door-half door-left" aria-hidden="true"></div>
+          <div class="door-half door-right" aria-hidden="true"></div>
+          <div class="door-seam" aria-hidden="true"></div>
+          <div class="intro-fx-light" aria-hidden="true"></div>
+          <p class="stage-dir" id="doorStageDir">문살이 스르르 열린다.</p>
+        </div>
+
+        <div class="stage stage-candles" id="stageCandles" hidden>
+          <div class="candle-scene" aria-hidden="true">
+            <div class="candle c1"><span class="flame"></span><span class="wax"></span></div>
+            <div class="candle c2"><span class="flame"></span><span class="wax"></span></div>
+            <div class="smoke s1"></div>
+            <div class="smoke s2"></div>
+            <div class="smoke s3"></div>
+          </div>
+          <p class="stage-dir rattle" id="candleDir">방울이 가볍게 울린다.</p>
+        </div>
+
+        <div class="stage stage-guide" id="stageGuide" hidden>
+          <img class="guide-photo" id="introGuideImg" alt="달실당의 안내자" src="assets/guide-seoha.png">
+          <div class="guide-sheen" aria-hidden="true"></div>
+          <div class="guide-scrim" aria-hidden="true"></div>
+          <div class="guide-copy">
+            <p class="stage-dir" id="introRattle">방울이 가볍게 울린다.</p>
+            <p class="guide-quote" id="introGuideLine">어서 와요. 문이 열릴 때, 누구 얼굴이 제일 먼저 떠올랐어요?</p>
+            <div class="guide-pick" role="group" aria-label="안내자 선택">
+              <button type="button" class="pick-btn is-on" data-guide="seoha" id="pickSeoha">서하</button>
+              <button type="button" class="pick-btn" data-guide="yeonwoo" id="pickYeonwoo">연우</button>
+            </div>
+            <button type="button" class="seal-btn" id="guideNextBtn">이쪽에 앉을게요</button>
+          </div>
+        </div>
+
+        <div class="stage stage-flag" id="stageFlag" hidden>
+          <div class="flag-scene" aria-hidden="true">
+            <div class="flag-row" id="flagRow"></div>
+            <svg class="thread-line" id="threadLine" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
+              <path id="threadPath" d="" fill="none" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle class="thread-spark" r="3.2" fill="#FFF3C9"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#threadPath"/></animateMotion></circle>
+              <circle class="thread-spark" r="2.4" fill="#FFE7B0"><animateMotion dur="2.9s" begin="0.7s" repeatCount="indefinite"><mpath href="#threadPath"/></animateMotion></circle>
+              <circle class="thread-spark" r="2" fill="#FFF8E7"><animateMotion dur="3.4s" begin="1.3s" repeatCount="indefinite"><mpath href="#threadPath"/></animateMotion></circle>
+              <circle class="intro-fx-knot" cx="195" cy="820" r="9"></circle>
+            </svg>
+          </div>
+          <div class="flag-copy">
+            <p class="stage-dir" id="flagDir">오방기 다섯이 바람에 가볍게 흔들린다.</p>
+            <p class="guide-quote" id="flagLine">눈이 한 번 더 가는 실을 골라 보세요.</p>
+            <p class="flag-hint">끌리는 깃발 하나를 골라요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 입력 -->
+    <section class="view view-intake" id="view-intake" hidden>
+      <div class="intake-wrap">
+        <div class="intake-head">
+          <p class="stage-dir" id="intakeDir">촛불이 한 번 흔들린다.</p>
+          <h2 class="section-title">이름과 생일을 알려 줘요</h2>
+          <p class="intake-sub" id="intakeSub">부를 이름 하나와 태어난 날이면 충분해요.</p>
+        </div>
+
+        <form id="intakeForm" novalidate autocomplete="off">
+          <fieldset class="field">
+            <legend>부를 이름 <span class="opt">(없어도 돼요)</span></legend>
+            <input type="text" id="inName" name="name" maxlength="16" placeholder="예: 하늘" inputmode="text">
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>태어난 날</legend>
+            <div class="cal-row" role="radiogroup" aria-label="양력 음력">
+              <label class="radio-line"><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
+              <label class="radio-line"><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
+            </div>
+            <div class="date-row" id="solarRow">
+              <input type="date" id="inSolarDate" name="solarDate" min="1940-01-01" max="2012-12-31" aria-label="양력 생년월일">
+            </div>
+            <div class="date-row lunar-row" id="lunarRow" hidden>
+              <select id="inLunarY" aria-label="음력 연도"></select>
+              <select id="inLunarM" aria-label="음력 월"></select>
+              <select id="inLunarD" aria-label="음력 일"></select>
+              <label class="radio-line small"><input type="checkbox" id="inLunarLeap"><span>윤달</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>태어난 시각</legend>
+            <select id="inHour" aria-label="태어난 시각"></select>
+            <p class="field-hint">모르면 그대로 두세요. 여섯 글자로 봐요.</p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>성별 <span class="opt">(선택)</span></legend>
+            <div class="pick-row" role="radiogroup" aria-label="성별">
+              <button type="button" class="pick-btn" data-gender="f">여</button>
+              <button type="button" class="pick-btn" data-gender="m">남</button>
+              <button type="button" class="pick-btn" data-gender="none">말 안 할래요</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>지금 마음에 걸리는 쪽</legend>
+            <div class="cat-grid" id="catGrid" role="radiogroup" aria-label="고민 분류"></div>
+            <p class="field-hint" id="catHint">하나만 골라 주세요.</p>
+            <div class="q-row" id="qRow" hidden>
+              <label for="inQuestion" class="sr-only">질문 고르기</label>
+              <select id="inQuestion"></select>
+            </div>
+            <label for="inConcern" class="sr-only">고민 한 줄</label>
+            <textarea id="inConcern" name="concern" rows="3" maxlength="200" placeholder="여기에 고민을 한 줄로 적어 주세요."></textarea>
+          </fieldset>
+
+          <fieldset class="field safe-field">
+            <label class="radio-line"><input type="checkbox" id="inStop"><span>상대가 거절했거나, 더 연락하지 말라고 했어요</span></label>
+          </fieldset>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button type="submit" class="seal-btn seal-big" id="submitBtn">실을 잇다</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. 빈 자수 병풍 연출 -->
+    <div class="screen-overlay" id="view-screen" hidden role="status" aria-live="polite">
+      <div class="byeongpung" aria-hidden="true">
+        <div class="bp-panel"></div>
+        <div class="bp-panel"></div>
+        <div class="bp-panel center"><span class="bp-face"></span></div>
+        <div class="bp-panel"></div>
+      </div>
+      <svg class="screen-threads" viewBox="0 0 390 600" preserveAspectRatio="none" aria-hidden="true">
+        <path id="screenPathA" d="M -10 180 C 90 220, 150 280, 196 312" fill="none" stroke-width="2.4" stroke-linecap="round"></path>
+        <path id="screenPathB" d="M 400 420 C 300 390, 240 350, 196 312" fill="none" stroke-width="2.4" stroke-linecap="round"></path>
+        <circle id="screenSpark" cx="196" cy="312" r="4"></circle>
+      </svg>
+      <p class="screen-dir" id="screenDir">뽑은 실과 사주에서 나온 실이 병풍 위에서 만난다.</p>
+      <button type="button" class="skip-btn" id="screenSkip">건너뛰기</button>
+    </div>
+
+    <!-- 4. 무료 결과 -->
+    <section class="view view-result" id="view-result" hidden></section>
+
+    <!-- 5. 페이월 · 결제 시트 -->
+    <section class="view view-offer" id="view-offer" hidden></section>
+
+    <!-- 6. 유료 리포트 -->
+    <section class="view view-report" id="view-report" hidden></section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter" hidden>
+    <nav class="footer-links" aria-label="약관 및 안내">
+      <button type="button" class="footer-link" data-modal="terms">이용약관</button>
+      <span class="dot" aria-hidden="true">·</span>
+      <button type="button" class="footer-link" data-modal="refund">환불정책</button>
+      <span class="dot" aria-hidden="true">·</span>
+      <button type="button" class="footer-link" data-modal="privacy">개인정보처리방침</button>
+      <span class="dot" aria-hidden="true">·</span>
+      <button type="button" class="footer-link" data-modal="contact">고객문의</button>
+    </nav>
+  </footer>
+
+  <!-- 모달 -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <button type="button" class="modal-close seal-line" id="modalClose">닫기</button>
+    </div>
+  </div>
+
+  <!-- v4.4 — 완전 봉인 족자 (아틀라스 리서치랩 초안 그대로). 무료·페이월에는 이 조형만 있고 초상 이미지는 없다. -->
+  <template id="scrollArt">
+    <div class="seal-art-scroll" aria-hidden="true">
+      <div class="seal-art-paper">
+        <span>실루연</span>
+        <svg viewBox="0 0 240 320" preserveAspectRatio="none">
+          <circle cx="120" cy="160" r="73"/>
+          <circle cx="120" cy="160" r="69" stroke-dasharray="1 4"/>
+          <path d="M9 40H29V12M211 12V40H231M9 280H29V308M211 308V280H231
+           M0 254Q23 242 40 250T80 247T130 253T186 247T240 252
+           M0 269L42 249L61 260L104 242L142 264L183 249L205 259L240 243"/>
+          <path class="seal-art-cord" d="M0 147Q58 154 120 160T240 173M0 173Q64 166 120 160T240 147
+           M120 160C4 82 53 196 120 160C236 82 187 196 120 160
+           M120 160C55 197 112 213 72 236M120 160C188 190 132 208 165 225"/>
+        </svg>
+        <i class="seal-art-gold"></i><b class="seal-art-wax">封</b>
+        <em>달실당</em>
+      </div>
+    </div>
+  </template>
+
+  <script src="library.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

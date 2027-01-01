@@ -1,0 +1,7 @@
+# 시크릿·내부 문서·작업 파일은 절대 올리지 않는다
+.env
+.env.*
+*.md
+node_modules/
+.wrangler/
+.DS_Store

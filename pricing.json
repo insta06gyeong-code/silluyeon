@@ -1,0 +1,9 @@
+{
+  "saleEnabled": true,
+  "label": "달실당 오픈 특가",
+  "salePrice": 14900,
+  "regularPrice": 24900,
+  "saleEndIso": "2027-01-31T23:59:59+09:00",
+  "afterSaleNotice": "2027.02.01부터 24,900원으로 전환 예정",
+  "showCountdown": true
+}
